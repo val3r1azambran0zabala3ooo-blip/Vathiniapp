@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VathiniApp — Juegos y Aprendizaje Ambiental</title>
+<meta name="description" content="VathiniApp: Juegos, actividades, videos y foro para aprender y actuar por el medio ambiente en Colombia." />
+
+<style>
+  :root{
+    --green-1:#0f3d2e;
+    --green-2:#146A47;
+    --green-3:#1FA96E;
+    --green-4:#A5D6A7;
+    --leaf:#d9f2e6;
+    --paper:#f7fff7;
+    --ink:#123026;
+    --accent:#FFB703;
+    --shadow: 0 10px 20px rgba(0,0,0,.08), 0 6px 12px rgba(0,0,0,.06);
+    --radius:14px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(60px 60px at 10% 20%, #e9fff2, transparent 60%),
+      radial-gradient(80px 80px at 90% 10%, #e3ffe9, transparent 60%),
+      linear-gradient(180deg, #f6fff9, #ffffff 140px);
+  }
+
+  /* Header & Nav */
+  header{
+    position: sticky; top:0; z-index:999;
+    background:linear-gradient(90deg,var(--green-2), var(--green-3));
+    color:white; box-shadow:var(--shadow);
+  }
+  .nav{
+    max-width:1100px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 16px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+  .brand .leaf{
+    width:34px; height:34px; border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #c9ffd9);
+    position:relative; box-shadow: inset 0 0 10px rgba(255,255,255,.8);
+  }
+  .brand .leaf::after{
+    content:""; position:absolute; inset:7px 10px 12px 8px;
+    border-radius:50% 50% 40% 60% / 60% 50% 50% 40%;
+    background: linear-gradient(180deg,#7cd68d,#2fac66);
+    transform: rotate(-20deg);
+    box-shadow: inset 0 -6px 10px rgba(0,0,0,.15);
+  }
+  nav a{
+    color:white; text-decoration:none; font-weight:600;
+    padding:10px 12px; border-radius:10px;
+    display:inline-block;
+  }
+  nav a:hover{ background: rgba(255,255,255,.12) }
+
+  .container{max-width:1100px; margin:0 auto; padding:32px 16px}
+
+  /* Hero / Inicio */
+  .hero{
+    display:grid; grid-template-columns:1.2fr .8fr; gap:22px; align-items:center;
+  }
+  .card{
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding:22px;
+  }
+  .chip{display:inline-block; background: #e8fff1; color:var(--green-2);
+    padding:6px 10px; border-radius:999px; font-weight:700; font-size:.9rem; letter-spacing:.2px}
+  h1{margin:.4em 0 .2em; font-size:clamp(28px, 4vw, 44px); color:var(--green-1)}
+  h2{margin:0 0 12px; color:var(--green-2)}
+  p{line-height:1.6}
+
+  /* Animal animation (emoji-based) */
+  .zoo{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+  }
+  .creature{
+    background:linear-gradient(180deg,#ffffff, #f0fff6);
+    border:2px dashed #c9efd4; border-radius:18px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:16px 8px; min-height:120px; position:relative; overflow:hidden;
+  }
+  .creature span{font-size:48px; display:inline-block; animation:float 3.8s ease-in-out infinite}
+  .creature em{font-style:normal; font-weight:700; color:var(--green-2); margin-top:6px}
+  @keyframes float{
+    0%,100%{ transform: translateY(0) }
+    50%{ transform: translateY(-10px) }
+  }
+  .bee span{ animation: buzz 3s ease-in-out infinite }
+  @keyframes buzz{
+    0%{ transform: translate(0,0) rotate(0) }
+    25%{ transform: translate(8px,-6px) rotate(8deg) }
+    50%{ transform: translate(0,-2px) rotate(-4deg) }
+    75%{ transform: translate(-8px,-6px) rotate(6deg) }
+    100%{ transform: translate(0,0) rotate(0) }
+  }
+
+  /* Section styles */
+  section{scroll-margin-top:90px; margin-top:24px}
+  .grid{display:grid; gap:16px}
+  .grid-3{grid-template-columns: repeat(3,1fr)}
+  .grid-2{grid-template-columns: repeat(2,1fr)}
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+    .zoo{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* Juegos */
+  .game-area{display:grid; gap:18px}
+  .droproom{
+    display:grid; grid-template-columns:2fr 1fr; gap:14px;
+  }
+  .items, .bins{display:grid; gap:10px}
+  .item{
+    background:white; border-radius:12px; padding:10px 12px; box-shadow:var(--shadow);
+    border-left:8px solid var(--green-3); cursor:grab; user-select:none; font-weight:600
+  }
+  .bin{
+    min-height:120px; border:2px dashed #a7dcb7; border-radius:12px; background:#f3fff6;
+    padding:10px; display:flex; gap:10px; flex-wrap:wrap; align-content:flex-start
+  }
+  .bin-title{font-weight:800; color:var(--green-2); margin-bottom:8px}
+  .score{font-weight:800; color:var(--green-2)}
+
+  /* Quiz */
+  .quiz .q{margin:12px 0; padding:14px; border-radius:12px; background:#f7fff9; border:1px solid #dff3e6}
+  .quiz button{padding:10px 14px; border:0; border-radius:10px; background:var(--green-3); color:white; font-weight:800; cursor:pointer}
+  .quiz button:hover{filter:brightness(.95)}
+  .result{font-weight:800; color:var(--green-2)}
+
+  /* Videos */
+  .video-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .video-grid iframe{width:100%; aspect-ratio:16/9; border:0; border-radius:14px; box-shadow:var(--shadow)}
+  @media (max-width:800px){ .video-grid{grid-template-columns:1fr} }
+
+  .video-adder{display:flex; gap:8px; margin-top:10px}
+  .video-adder input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #cfeedd; background:white}
+  .video-adder button{padding:10px 14px; border:0; border-radius:10px; background:var(--green-2); color:white; font-weight:800; cursor:pointer}
+
+  /* Manualidades */
+  .craft{
+    background:white; padding:16px; border-radius:14px; box-shadow:var(--shadow); border:1px solid #e7f6ec
+  }
+  .craft h3{margin:0 0 8px}
+  .craft small{opacity:.8}
+  .steps{margin-top:8px; padding-left:18px}
+  .steps li{margin:4px 0}
+
+  /* Foro */
+  .forum{display:grid; gap:14px}
+  .topic{background:white; border:1px solid #dff3e6; border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+  .topic h4{margin:0 0 8px}
+  .post{background:#f8fff9; border:1px dashed #cfeedd; border-radius:10px; padding:10px; margin:8px 0}
+  .post small{opacity:.7}
+  .new-post{display:grid; gap:8px; margin-top:8px}
+  textarea, input[type="text"]{
+    width:100%; padding:12px; border-radius:10px; border:1px solid #cfeedd; background:white; resize:vertical
+  }
+  .btn{
+    padding:10px 14px; border:0; border-radius:10px; background:var(--green-3); color:white; font-weight:800; cursor:pointer
+  }
+  .btn.alt{background:var(--accent); color:#1a1a1a}
+  .meta{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .badge{background:#e9fff0; color:var(--green-2); border:1px solid #cfeedd; border-radius:999px; padding:4px 10px; font-weight:700; font-size:.85rem}
+
+  /* Sobre nosotros */
+  .about{
+    display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; align-items:center
+  }
+  .scene{
+    background: linear-gradient(180deg, #eafff4, #ffffff);
+    border-radius: 18px; padding: 18px; box-shadow: var(--shadow); min-height:240px; position:relative; overflow:hidden
+  }
+  .hill{position:absolute; bottom:-20px; left:-20px; right:-20px; height:120px; background: radial-gradient(120px 50px at 20% 0,#7ed39f, transparent 70%), radial-gradient(200px 70px at 60% 0,#a1e6bb, transparent 70%), radial-gradient(120px 50px at 100% 0,#7ed39f, transparent 70%); filter:blur(1px)}
+  .tree{position:absolute; bottom:60px; left:40px; font-size:46px; animation: sway 4s ease-in-out infinite}
+  .flower{position:absolute; bottom:40px; right:40px; font-size:34px; animation: sway 3.5s ease-in-out infinite reverse}
+  @keyframes sway{ 0%,100%{ transform: rotate(0) } 50%{ transform: rotate(4deg) } }
+
+  footer{
+    margin-top:40px; padding:24px 16px; text-align:center; color:#1e3b2f;
+    background: linear-gradient(180deg,#e9fff2,#dff8e9)
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand" aria-label="VathiniApp">
+      <div class="leaf" aria-hidden="true"></div>
+      <div>VathiniApp</div>
+    </div>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#proposito">Propósito</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#videos">Videos</a>
+      <a href="#manualidades">Manualidades</a>
+      <a href="#foro">Foro</a>
+      <a href="#sobre">Sobre nosotros</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- INICIO -->
+  <section id="inicio" class="card hero" aria-labelledby="inicio-title">
+    <div>
+      <span class="chip">Aprender jugando ♻️</span>
+      <h1 id="inicio-title">Bienvenidos a VathiniApp</h1>
+      <p>
+        Juegos y actividades didácticas para reducir el impacto ambiental y aprender sobre los retos de Colombia:
+        reciclaje, cuidado del agua, conservación de páramos, biodiversidad y más.
+      </p>
+      <p class="meta">
+        <span class="badge">Gratis</span>
+        <span class="badge">Para niños y jóvenes</span>
+        <span class="badge">Contenido educativo</span>
+      </p>
+    </div>
+    <div>
+      <div class="zoo" aria-label="Animales animados">
+        <div class="creature"><span role="img" aria-label="conejo">🐰</span><em>Conejo</em></div>
+        <div class="creature"><span role="img" aria-label="oso panda">🐼</span><em>Oso panda</em></div>
+        <div class="creature"><span role="img" aria-label="tortuga">🐢</span><em>Tortuga</em></div>
+        <div class="creature bee"><span role="img" aria-label="abeja">🐝</span><em>Abeja</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPÓSITO -->
+  <section id="proposito" class="card" aria-labelledby="proposito-title">
+    <h2 id="proposito-title">Propósito de la página</h2>
+    <p>
+      Nuestro objetivo es ayudar a reducir la contaminación mediante juegos y actividades didácticas que vuelven el aprendizaje más ameno.
+      Aquí encontrarás experiencias interactivas, ideas de reutilización y un espacio para opinar sobre las problemáticas ambientales del país.
+    </p>
+  </section>
+
+  <!-- JUEGOS -->
+  <section id="juegos" class="card" aria-labelledby="juegos-title">
+    <h2 id="juegos-title">Juegos ambientales</h2>
+    <div class="game-area grid">
+      <!-- Juego 1: Clasifica y Recicla (Drag & Drop) -->
+      <div class="card" style="background:#f3fff6">
+        <h3>1) Clasifica y Recicla</h3>
+        <p>Arrastra cada residuo al contenedor correcto. ¡Piensa en la separación adecuada para Colombia!</p>
+        <div class="droproom">
+          <div class="items" id="items">
+            <div class="item" draggable="true" data-type="plastico">Botella plástica 🧴</div>
+            <div class="item" draggable="true" data-type="papel">Periódico 📰</div>
+            <div class="item" draggable="true" data-type="organico">Cáscara de banano 🍌</div>
+            <div class="item" draggable="true" data-type="vidrio">Frasco de vidrio 🫙</div>
+            <div class="item" draggable="true" data-type="noaprovechable">Empaque metalizado 🍫</div>
+            <div class="item" draggable="true" data-type="plastico">Bolsa plástica 🛍️</div>
+            <div class="item" draggable="true" data-type="papel">Cuaderno usado 📒</div>
+            <div class="item" draggable="true" data-type="organico">Restos de comida 🍽️</div>
+          </div>
+          <div class="bins">
+            <div>
+              <div class="bin-title">Plástico ♳</div>
+              <div class="bin" data-accept="plastico"></div>
+            </div>
+            <div>
+              <div class="bin-title">Papel y cartón 📦</div>
+              <div class="bin" data-accept="papel"></div>
+            </div>
+            <div>
+              <div class="bin-title">Vidrio ♳</div>
+              <div class="bin" data-accept="vidrio"></div>
+            </div>
+            <div>
+              <div class="bin-title">Orgánico 🌱</div>
+              <div class="bin" data-accept="organico"></div>
+            </div>
+            <div>
+              <div class="bin-title">No aprovechable 🚯</div>
+              <div class="bin" data-accept="noaprovechable"></div>
+            </div>
+          </div>
+        </div>
+        <p class="score">Puntos: <span id="score">0</span></p>
+        <button class="btn" id="resetRecycle">Reiniciar</button>
+      </div>
+
+      <!-- Juego 2: Quiz Colombia Sostenible -->
+      <div class="card">
+        <h3>2) Quiz: Colombia Sostenible</h3>
+        <p>Responde las preguntas. ¡Aprende sobre retos ambientales nacionales!</p>
+        <div class="quiz" id="quiz"></div>
+        <p class="result" id="quizResult" aria-live="polite"></p>
+        <button class="btn" id="startQuiz">Iniciar/Reiniciar Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="card" aria-labelledby="videos-title">
+    <h2 id="videos-title">Videos — El mundo de VathiniApp</h2>
+    <p>Agrega videos del canal oficial: <a href="https://youtube.com/@elmundodevathiniapp4098" target="_blank" rel="noopener">youtube.com/@elmundodevathiniapp4098</a></p>
+    <div class="video-adder" aria-label="Agregar video por URL">
+      <input id="videoUrl" type="url" placeholder="Pega aquí la URL del video del canal (ej. https://youtu.be/xxxxxxxxxxx)" />
+      <button id="addVideo" class="btn alt">Agregar</button>
+    </div>
+    <div class="video-grid" id="videoGrid" style="margin-top:12px" aria-live="polite">
+      <!-- Los videos agregados aparecerán aquí y se guardan en el navegador -->
+    </div>
+  </section>
+
+  <!-- MANUALIDADES -->
+  <section id="manualidades" class="card" aria-labelledby="manualidades-title">
+    <h2 id="manualidades-title">Manualidades con reciclaje</h2>
+    <div class="grid grid-3">
+      <div class="craft">
+        <h3>Maceta con botella plástica 🪴</h3>
+        <small>Materiales: botella PET, cúter, tierra, pintura.</small>
+        <ol class="steps">
+          <li>Corta la botella por la mitad y lija bordes.</li>
+          <li>Haz pequeños orificios de drenaje.</li>
+          <li>Pinta y deja secar.</li>
+          <li>Agrega tierra y siembra una planta.</li>
+        </ol>
+      </div>
+      <div class="craft">
+        <h3>Organizador con cartón 📁</h3>
+        <small>Materiales: cajas de cereal, pegamento, papel decorativo.</small>
+        <ol class="steps">
+          <li>Corta piezas según tamaño de tus cuadernos.</li>
+          <li>Pega las piezas formando compartimentos.</li>
+          <li>Refuerza bordes y forra con papel.</li>
+        </ol>
+      </div>
+      <div class="craft">
+        <h3>Instrumento de lluvia (palo de agua) 🎶</h3>
+        <small>Materiales: tubo de cartón, clavos/palillos, arroz/semillas, cinta.</small>
+        <ol class="steps">
+          <li>Perfora el tubo en espiral e introduce palillos.</li>
+          <li>Cierra un extremo, agrega semillas y sella.</li>
+          <li>Decora con pintura o papel de colores.</li>
+        </ol>
+      </div>
+      <div class="craft">
+        <h3>Monedero con tetra pak 👛</h3>
+        <small>Materiales: envase tetra pak, broche, tijeras.</small>
+        <ol class="steps">
+          <li>Lava y seca el envase, ábrelo y dóblalo en tercios.</li>
+          <li>Forma solapas, coloca broche y refuerza bordes.</li>
+        </ol>
+      </div>
+      <div class="craft">
+        <h3>Abono casero (compost) 🌿</h3>
+        <small>Materiales: recipiente, restos orgánicos, hojas secas.</small>
+        <ol class="steps">
+          <li>Alterna capas húmedas (restos) y secas (hojas/cartón).</li>
+          <li>Humedece sin encharcar y airea cada 1–2 semanas.</li>
+        </ol>
+      </div>
+      <div class="craft">
+        <h3>Juguete con tapas plásticas 🚗</h3>
+        <small>Materiales: tapas, palitos, caja pequeña.</small>
+        <ol class="steps">
+          <li>Perfora tapas y caja; coloca palitos como ejes.</li>
+          <li>Fija las tapas como ruedas y decora el “carrito”.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORO -->
+  <section id="foro" class="card" aria-labelledby="foro-title">
+    <h2 id="foro-title">Foro: problemáticas ambientales de Colombia</h2>
+    <p>Comparte observaciones y propuestas sobre temas como calidad del agua, deforestación, residuos, minería ilegal, protección de páramos y biodiversidad. ¡Respeto y diálogo abierto!</p>
+    <div class="forum">
+      <div class="card">
+        <h3>Crear nuevo tema</h3>
+        <div class="new-post">
+          <input type="text" id="topicTitle" placeholder="Título del tema (ej. Contaminación del río Bogotá)" />
+          <textarea id="topicBody" rows="3" placeholder="Describe el problema y, si quieres, su localidad/ciudad."></textarea>
+          <button class="btn" id="newTopicBtn">Publicar</button>
+        </div>
+      </div>
+
+      <div id="topicsList" class="grid" aria-live="polite">
+        <!-- Los temas del foro aparecerán aquí (se guardan en localStorage) -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS -->
+  <section id="sobre" class="card about" aria-labelledby="sobre-title">
+    <div>
+      <h2 id="sobre-title">Sobre nosotros</h2>
+      <p>
+        <strong>“Somos un equipo de jóvenes emprendedores que quieren ver un futuro mejor,
+        por ello creamos Vathiniapp, una página medio ambiental que ayuda a disminuir los índices de contaminación”.</strong>
+      </p>
+      <p>
+        Promovemos el aprendizaje divertido, el pensamiento crítico y la acción local.
+        Si quieres colaborar con contenido o propuestas, ¡escríbenos en el foro!
+      </p>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="tree">🌳</div>
+      <div class="flower">🌸 🐦</div>
+      <div class="hill"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Hecho con 💚 para VathiniApp — Educación ambiental a través del juego.
+</footer>
+
+<script>
+/* ======= Juego 1: Drag & Drop Reciclaje ======= */
+(function(){
+  const items = document.querySelectorAll('.item');
+  const bins = document.querySelectorAll('.bin');
+  const scoreEl = document.getElementById('score');
+  const resetBtn = document.getElementById('resetRecycle');
+  let score = 0;
+
+  items.forEach(item=>{
+    item.addEventListener('dragstart', e=>{
+      e.dataTransfer.setData('text/plain', item.dataset.type);
+      e.dataTransfer.setData('id', item.textContent.trim()+Math.random());
+      item.classList.add('dragging');
+    });
+    item.addEventListener('dragend', ()=> item.classList.remove('dragging'));
+  });
+
+  bins.forEach(bin=>{
+    bin.addEventListener('dragover', e=>{ e.preventDefault(); bin.style.background = '#eafff2' });
+    bin.addEventListener('dragleave', ()=> bin.style.background = '#f3fff6');
+    bin.addEventListener('drop', e=>{
+      e.preventDefault();
+      const type = e.dataTransfer.getData('text/plain');
+      const dragging = document.querySelector('.item.dragging');
+      if(!dragging) return;
+      if(type === bin.dataset.accept){
+        score += 10;
+        scoreEl.textContent = score;
+        dragging.setAttribute('draggable','false');
+        dragging.style.opacity = .65;
+        bin.appendChild(dragging);
+        bin.style.background = '#f3fff6';
+      }else{
+        score = Math.max(0, score-2);
+        scoreEl.textContent = score;
+        bin.style.background = '#fff0f0';
+        setTimeout(()=> bin.style.background = '#f3fff6', 300);
+      }
+    });
+  });
+
+  resetBtn.addEventListener('click', ()=>{
+    score = 0; scoreEl.textContent = score;
+    const pool = document.getElementById('items');
+    document.querySelectorAll('.item').forEach(i=>{
+      i.setAttribute('draggable','true');
+      i.style.opacity = 1;
+      pool.appendChild(i);
+    });
+  });
+})();
+
+/* ======= Juego 2: Quiz ======= */
+(function(){
+  const questions = [
+    {
+      q: "¿Qué río emblemático atraviesa Bogotá y enfrenta fuertes presiones de contaminación?",
+      a: ["Río Magdalena","Río Cauca","Río Bogotá","Río Atrato"],
+      c: 2
+    },
+    {
+      q: "Los páramos colombianos son fundamentales porque...",
+      a: ["Generan petróleo","Regulan y abastecen agua dulce","Son desiertos","No tienen biodiversidad"],
+      c: 1
+    },
+    {
+      q: "Una práctica que reduce residuos en ciudades es:",
+      a: ["Separar en la fuente y reciclar","Botar todo junto","Quemar residuos a cielo abierto","Tirar aceite al desagüe"],
+      c: 0
+    },
+    {
+      q: "¿Cuál es una amenaza frecuente en regiones como la Amazonia y el Pacífico?",
+      a: ["Deforestación y minería ilegal","Tormentas de nieve","Vulcanismo urbano","Crecimiento de glaciares"],
+      c: 0
+    },
+    {
+      q: "Para proteger la fauna silvestre es clave:",
+      a: ["Comprar mascotas exóticas","Evitar tráfico ilegal y conservar hábitats","Talar bosques","Arrojar plásticos a ríos"],
+      c: 1
+    }
+  ];
+  const quizBox = document.getElementById('quiz');
+  const result = document.getElementById('quizResult');
+  const startBtn = document.getElementById('startQuiz');
+
+  function renderQuiz(){
+    quizBox.innerHTML = '';
+    result.textContent = '';
+    questions.forEach((q,i)=>{
+      const div = document.createElement('div');
+      div.className = 'q';
+      div.innerHTML = `<strong>${i+1}.</strong> ${q.q}`;
+      q.a.forEach((opt, idx)=>{
+        const id = `q${i}_${idx}`;
+        const label = document.createElement('label');
+        label.style.display = 'block';
+        label.style.marginTop = '6px';
+        label.innerHTML = `<input type="radio" name="q${i}" value="${idx}" /> ${opt}`;
+        div.appendChild(label);
+      });
+      quizBox.appendChild(div);
+    });
+    const btn = document.createElement('button');
+    btn.textContent = 'Enviar respuestas';
+    btn.addEventListener('click', grade);
+    quizBox.appendChild(btn);
+  }
+
+  function grade(){
+    let score = 0;
+    questions.forEach((q,i)=>{
+      const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+      if(chosen && Number(chosen.value) === q.c) score++;
+    });
+    result.textContent = `Tu puntaje: ${score}/${questions.length}. ` + (score>=4? "¡Excelente!":"Sigue practicando 💪");
+  }
+
+  startBtn.addEventListener('click', renderQuiz);
+  renderQuiz(); // auto-iniciar
+})();
+
+/* ======= Videos (embed desde URLs del canal) ======= */
+(function(){
+  const grid = document.getElementById('videoGrid');
+  const input = document.getElementById('videoUrl');
+  const addBtn = document.getElementById('addVideo');
+  const KEY = 'vathini_videos';
+
+  function urlToId(url){
+    // Admite youtu.be/ID o youtube.com/watch?v=ID
+    try{
+      const u = new URL(url);
+      if(u.hostname.includes('youtu.be')) return u.pathname.replace('/','');
+      if(u.searchParams.get('v')) return u.searchParams.get('v');
+      return null;
+    }catch(e){ return null; }
+  }
+
+  function load(){
+    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    saved.forEach(addIframe);
+  }
+
+  function save(){
+    const ids = Array.from(grid.querySelectorAll('iframe')).map(f=>f.dataset.id);
+    localStorage.setItem(KEY, JSON.stringify(ids));
+  }
+
+  function addIframe(id){
+    if(!id) return;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<iframe data-id="${id}" src="https://www.youtube.com/embed/${id}" title="Video de VathiniApp" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    grid.appendChild(wrap.firstChild);
+  }
+
+  addBtn.addEventListener('click', ()=>{
+    const id = urlToId(input.value.trim());
+    if(!id){ alert('Por favor pega una URL válida de YouTube.'); return; }
+    addIframe(id); save(); input.value='';
+  });
+
+  load();
+})();
+
+/* ======= Foro (localStorage) ======= */
+(function(){
+  const KEY = 'vathini_forum_topics';
+  const list = document.getElementById('topicsList');
+  const newBtn = document.getElementById('newTopicBtn');
+  const titleEl = document.getElementById('topicTitle');
+  const bodyEl = document.getElementById('topicBody');
+
+  function uid(){ return Math.random().toString(36).slice(2,9); }
+
+  function load(){
+    return JSON.parse(localStorage.getItem(KEY) || '[]');
+  }
+  function save(data){
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  function render(){
+    list.innerHTML = '';
+    const topics = load();
+    if(!topics.length){
+      const empty = document.createElement('div');
+      empty.className = 'card';
+      empty.innerHTML = 'Aún no hay temas. ¡Crea el primero! 😊';
+      list.appendChild(empty);
+      return;
+    }
+    topics.forEach(topic=>{
+      const t = document.createElement('div');
+      t.className = 'topic';
+      t.innerHTML = `
+        <h4>${topic.title}</h4>
+        <p>${topic.body}</p>
+        <div class="meta">
+          <span class="badge">Comentarios: ${topic.posts.length}</span>
+          <button class="btn alt replyBtn">Comentar</button>
+          <button class="btn delBtn" style="background:#e86b6b">Eliminar tema</button>
+        </div>
+        <div class="posts"></div>
+        <div class="new-post" style="display:none">
+          <textarea rows="3" placeholder="Escribe tu opinión con respeto"></textarea>
+          <button class="btn sendBtn">Publicar comentario</button>
+        </div>
+      `;
+      const postsBox = t.querySelector('.posts');
+      topic.posts.forEach(p=>{
+        const pdiv = document.createElement('div');
+        pdiv.className='post';
+        const date = new Date(p.date).toLocaleString();
+        pdiv.innerHTML = `<small>${date}</small><div>${p.text}</div>`;
+        postsBox.appendChild(pdiv);
+      });
+
+      const replyBtn = t.querySelector('.replyBtn');
+      const delBtn = t.querySelector('.delBtn');
+      const newPostBox = t.querySelector('.new-post');
+      replyBtn.addEventListener('click', ()=>{
+        newPostBox.style.display = newPostBox.style.display==='none'?'grid':'none';
+      });
+      delBtn.addEventListener('click', ()=>{
+        if(confirm('¿Eliminar este tema?')){
+          const data = load().filter(x=>x.id!==topic.id);
+          save(data); render();
+        }
+      });
+      t.querySelector('.sendBtn').addEventListener('click', ()=>{
+        const ta = newPostBox.querySelector('textarea');
+        const text = ta.value.trim();
+        if(!text) return alert('Escribe un comentario.');
+        const data = load();
+        const idx = data.findIndex(x=>x.id===topic.id);
+        data[idx].posts.push({text, date: Date.now()});
+        save(data); render();
+      });
+
+      list.appendChild(t);
+    });
+  }
+
+  newBtn.addEventListener('click', ()=>{
+    const title = titleEl.value.trim();
+    const body = bodyEl.value.trim();
+    if(!title || !body) return alert('Completa título y descripción.');
+    const topics = load();
+    topics.unshift({ id: uid(), title, body, posts: [] });
+    save(topics);
+    titleEl.value=''; bodyEl.value='';
+    render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
